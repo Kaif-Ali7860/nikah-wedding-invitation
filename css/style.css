@@ -975,6 +975,64 @@ body:not(.curtain-locked) .site-header {
   border-color: var(--maroon);
 }
 
+/* Discreet Fallback Play / Pause Icon (accessible on curtain & invitation) */
+.music-floating-btn .icon-pause {
+  display: none;
+}
+
+.music-floating-btn.is-playing .icon-play {
+  display: none;
+}
+
+.music-floating-btn.is-playing .icon-pause {
+  display: block;
+}
+
+.music-floating-btn .icon-play {
+  transform: translateX(1px);
+}
+
+.music-floating-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1020;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(74, 23, 39, 0.88);
+  color: var(--ivory);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 8px 20px rgba(34, 8, 16, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.25s var(--ease-luxury), background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.music-floating-btn:hover {
+  background: var(--maroon);
+  transform: translateY(-2px);
+}
+
+.music-floating-btn.is-playing {
+  background: rgba(23, 77, 62, 0.92);
+  border-color: var(--gold-light);
+}
+
+.music-floating-btn:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+@media print {
+  .music-floating-btn {
+    display: none !important;
+  }
+}
+
 /* ==========================================================================
    SECTION 1: HERO INVITATION COVER — COASTAL LINEN + WARM IVORY ARCH
    ========================================================================== */
