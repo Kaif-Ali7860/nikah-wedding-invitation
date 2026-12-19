@@ -17,7 +17,7 @@ window.WeddingCountdown = (function () {
     isoEnd: '2027-01-17T15:00:00+05:30',
     icsStart: '20270117T053000Z',
     icsEnd: '20270117T093000Z',
-    description: 'Nikah Ceremony of Mohammad Farhath Naaz (Daughter of Mohammad Ali Pasha & Haseena Sultana) & Mohammad Nooruddin Shakhadari — Hosted by the MOHAMMAD Family, Visakhapatnam.'
+    description: 'Nikah Ceremony of Mohammad Farhath Naaz (Daughter of Mohammad Ali Pasha & Haseena Sultana) & Mohammad Nooruddin Shakhadari (Son of Mr. Saleha (Aabid) & Mrs. Safia Khanam) — Hosted by the MOHAMMAD Family, Visakhapatnam.'
   };
 
   let timerId = null;

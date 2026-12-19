@@ -194,42 +194,46 @@ window.WeddingCard = (function () {
 
     ctx.fillStyle = '#70283F';
     ctx.font = '700 44px "Cinzel", "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('MOHAMMAD NOORUDDIN', cx, 936);
-    ctx.fillText('SHAKHADARI', cx, 988);
+    ctx.fillText('MOHAMMAD NOORUDDIN', cx, 934);
+    ctx.fillText('SHAKHADARI', cx, 984);
 
-    drawDivider(ctx, cx, 1044, 300);
+    ctx.fillStyle = '#546058';
+    ctx.font = 'italic 23px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText('Son of Mr. Saleha (Aabid) & Mrs. Safia Khanam', cx, 1026);
+
+    drawDivider(ctx, cx, 1074, 300);
 
     // Solo Nikah Ceremony Details
     ctx.fillStyle = '#70283F';
     ctx.font = '700 28px "Cinzel", Georgia, serif';
-    ctx.fillText('NIKAH CEREMONY', cx, 1134);
+    ctx.fillText('NIKAH CEREMONY', cx, 1152);
 
     ctx.fillStyle = '#1F2622';
     ctx.font = '600 32px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('Sunday, 17 January 2027', cx, 1188);
+    ctx.fillText('Sunday, 17 January 2027', cx, 1204);
 
     ctx.fillStyle = '#174D3E';
     ctx.font = '600 28px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('11:00 AM IST onwards', cx, 1230);
+    ctx.fillText('11:00 AM IST onwards', cx, 1244);
 
     ctx.fillStyle = '#546058';
     ctx.font = 'italic 23px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('InshaAllah, followed by your heartfelt duas', cx, 1280);
+    ctx.fillText('InshaAllah, followed by your heartfelt duas', cx, 1292);
 
-    drawDivider(ctx, cx, 1344, 240);
+    drawDivider(ctx, cx, 1352, 240);
 
     // Venue
     ctx.fillStyle = '#174D3E';
     ctx.font = '700 28px "Cinzel", Georgia, serif';
-    ctx.fillText('MARUTHI INN FUNCTION HALL', cx, 1418);
+    ctx.fillText('MARUTHI INN FUNCTION HALL', cx, 1424);
 
     ctx.fillStyle = '#3F4A43';
     ctx.font = '400 25px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('Near Goshala Junction, Main Road, Simhachalam – 530028', cx, 1460);
+    ctx.fillText('Near Goshala Junction, Main Road, Simhachalam – 530028', cx, 1466);
 
     ctx.fillStyle = '#70283F';
     ctx.font = '600 20px "Cinzel", Georgia, serif';
-    ctx.fillText('IAMKAIF.IN', cx, 1528);
+    ctx.fillText('IAMKAIF.IN', cx, 1532);
 
     // Download PNG
     const link = document.createElement('a');

@@ -9,7 +9,7 @@ window.WeddingUI = (function () {
 
   const PUBLIC_INVITE_URL = 'https://iamkaif.in/';
   const SHARE_TITLE = 'Mohammad Farhath Naaz & Mohammad Nooruddin Shakhadari | Nikah Invitation';
-  const SHARE_TEXT = 'The Mohammad family of Visakhapatnam invites you to celebrate the Nikah on Sunday, 17 January 2027 at 11:00 AM IST at Maruthi Inn Function Hall, Simhachalam – 530028.';
+  const SHARE_TEXT = 'The Mohammad family of Visakhapatnam invites you to celebrate the Nikah of Mohammad Farhath Naaz (Daughter of Mohammad Ali Pasha & Haseena Sultana) & Mohammad Nooruddin Shakhadari (Son of Mr. Saleha (Aabid) & Mrs. Safia Khanam) on Sunday, 17 January 2027 at 11:00 AM IST at Maruthi Inn Function Hall, Simhachalam, Visakhapatnam – 530028.';
   const VENUE_COPY_TEXT = 'Maruthi Inn Function Hall, Near Goshala Junction, Main Road, Simhachalam – 530028, Visakhapatnam, Andhra Pradesh';
   const STORAGE_DUAS_KEY = 'wedding_duas_ns_fn_2027';
 

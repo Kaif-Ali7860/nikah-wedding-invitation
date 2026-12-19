@@ -1,6 +1,6 @@
 # Premium Islamic Nikah Invitation Website
 
-A luxurious, interactive, responsive Islamic **Nikah** invitation website created from the **bride’s family side** (**MOHAMMAD Family, Visakhapatnam**) celebrating the Nikah of **Mohammad Farhath Naaz** (*Daughter of Mohammad Ali Pasha & Haseena Sultana*) and **Mohammad Nooruddin Shakhadari**.
+A luxurious, interactive, responsive Islamic **Nikah** invitation website created from the **bride’s family side** (**MOHAMMAD Family, Visakhapatnam**) celebrating the Nikah of **Mohammad Farhath Naaz** (*Daughter of Mohammad Ali Pasha & Haseena Sultana*) and **Mohammad Nooruddin Shakhadari** (*Son of Mr. Saleha (Aabid) & Mrs. Safia Khanam*).
 
 Built strictly with **pure HTML5, CSS3, and Vanilla JavaScript (ES6+)** — zero frameworks, zero npm, zero build steps.
 

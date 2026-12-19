@@ -97,23 +97,28 @@
   }
 
   .hero-arch-card {
-    border-radius: 138px 138px 18px 18px;
-    padding: 56px 28px 36px;
+    --arch-y: clamp(64px, 18vw, 96px);
+    padding: calc(var(--arch-y) * 0.56 + 22px) clamp(22px, 6vw, 32px) 36px;
+  }
+
+  .hero-arch-card::before {
+    inset: 8px;
+    border-radius: 50% 50% 16px 16px / calc(var(--arch-y) - 8px) calc(var(--arch-y) - 8px) 16px 16px;
   }
 
   .hero-crescent-wrap {
-    width: 72px;
-    margin-bottom: 4px;
+    width: 64px;
+    margin-bottom: 8px;
   }
 
   .hero-host-badge {
-    font-size: 0.66rem;
-    letter-spacing: 0.16em;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
   }
 
   .hero-invite-lead {
-    padding: 0 14px;
-    font-size: 0.98rem;
+    padding: 0 6px;
+    font-size: clamp(0.95rem, 2.8vw, 1.04rem);
   }
 
   .hero-lantern {
@@ -245,13 +250,60 @@
 }
 
 @media (max-width: 380px) {
+  .header-inner {
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .header-brand {
+    gap: 5px;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+
+  .header-brand svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .lang-btn {
+    padding: 3px 6px;
+    font-size: 0.62rem;
+  }
+
+  .icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+
   .curtain-names {
     font-size: 0.75rem;
     line-height: 1.5;
   }
 
+  .hero-arch-card {
+    --arch-y: 58px;
+    padding: 52px 20px 32px;
+  }
+
+  .hero-bismillah {
+    font-size: clamp(1.22rem, 5.4vw, 1.48rem);
+  }
+
+  .bismillah-translation {
+    font-size: 0.88rem;
+  }
+
   .person-name {
-    font-size: 1.24rem;
+    font-size: 1.16rem;
+  }
+
+  .person-parentage-subtle {
+    font-size: 0.86rem;
   }
 
   .hero-date-ribbon {
