@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" width="600" height="760" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="archGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EAD5A8"/>
+      <stop offset="50%" stop-color="#C6A46A"/>
+      <stop offset="100%" stop-color="#9A763B"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer pointed Mughal / Islamic arch -->
+  <path d="M24 736 L24 300 Q24 140 160 88 Q255 52 300 20 Q345 52 440 88 Q576 140 576 300 L576 736 Z"
+        fill="none" stroke="url(#archGold)" stroke-width="2.4"/>
+  <!-- Inner fine line -->
+  <path d="M38 722 L38 304 Q38 152 168 102 Q258 68 300 38 Q342 68 432 102 Q562 152 562 304 L562 722 Z"
+        fill="none" stroke="url(#archGold)" stroke-width="1" stroke-opacity="0.75"/>
+  <!-- Top finial jewel -->
+  <circle cx="300" cy="20" r="5" fill="#70283F"/>
+  <path d="M294 38 L300 28 L306 38 L300 48 Z" fill="#70283F" fill-opacity="0.24" stroke="#C6A46A" stroke-width="1"/>
+  <!-- Subtle cusped scallop accents along upper curve -->
+  <path d="M100 185 Q122 156 148 152 Q168 124 202 118 Q226 92 260 88 Q282 62 300 58 Q318 62 340 88 Q374 92 398 118 Q432 124 452 152 Q478 156 500 185"
+        fill="none" stroke="#D4AF72" stroke-width="1" stroke-opacity="0.45"/>
+</svg>

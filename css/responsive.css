@@ -1,0 +1,261 @@
+/* ==========================================================================
+   RESPONSIVE DESIGN & MOBILE POLISH
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .nikah-showcase {
+    max-width: 540px;
+  }
+
+  .event-card {
+    grid-template-columns: 1fr;
+    border-radius: 190px 190px 20px 20px;
+  }
+
+  .event-arch-media {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .venue-grid,
+  .keepsake-layout,
+  .duas-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .keepsake-copy {
+    text-align: center;
+  }
+
+  .keepsake-copy .align-start {
+    text-align: center;
+  }
+
+  .keepsake-desc {
+    margin-inline: auto;
+  }
+
+  .keepsake-buttons {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 820px) {
+  .header-nav {
+    display: none;
+  }
+
+  .hero-lantern {
+    width: 54px;
+    opacity: 0.55;
+  }
+
+  .hero-lantern-left { left: 10px; }
+  .hero-lantern-right { right: 10px; }
+
+  .countdown-grid {
+    gap: 12px;
+  }
+
+  .cd-arch-box {
+    padding: 22px 8px 16px;
+    border-radius: 60px 60px 12px 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --header-h: 62px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .header-inner {
+    padding: 0 14px;
+    gap: 8px;
+  }
+
+  .brand-text {
+    font-size: 0.8rem;
+  }
+
+  .lang-btn {
+    padding: 4px 8px;
+    font-size: 0.68rem;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hero-section {
+    padding: calc(var(--header-h) + 28px) 0 40px;
+  }
+
+  .hero-arch-card {
+    border-radius: 138px 138px 18px 18px;
+    padding: 56px 28px 36px;
+  }
+
+  .hero-crescent-wrap {
+    width: 72px;
+    margin-bottom: 4px;
+  }
+
+  .hero-host-badge {
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+  }
+
+  .hero-invite-lead {
+    padding: 0 14px;
+    font-size: 0.98rem;
+  }
+
+  .hero-lantern {
+    display: none;
+  }
+
+  .section-corner {
+    width: 64px;
+    opacity: 0.48;
+  }
+
+  .door-lantern {
+    width: 44px;
+    opacity: 0.72;
+  }
+
+  .door-lantern-left {
+    left: 10%;
+  }
+
+  .door-lantern-right {
+    right: 10%;
+  }
+
+  .door-frame {
+    inset: 12px;
+  }
+
+  .ribbon-wing {
+    height: 36px;
+  }
+
+  .ribbon-seal {
+    width: 118px;
+    height: 118px;
+  }
+
+  .seal-progress-ring {
+    width: 118px;
+    height: 118px;
+  }
+
+  .seal-medallion {
+    width: 96px;
+    height: 96px;
+  }
+
+  .seal-inner-ring {
+    width: 78px;
+    height: 78px;
+  }
+
+  .ribbon-hint {
+    top: 168px;
+    font-size: 0.63rem;
+    padding: 7px 14px;
+  }
+
+  .countdown-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .venue-schedule-mini {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 14px;
+    padding: 12px 16px;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .venue-schedule-mini .mini-sched {
+    flex-direction: column;
+    gap: 2px;
+    text-align: center;
+  }
+
+  .venue-schedule-mini .ms-sep {
+    display: none;
+  }
+
+  .venue-actions,
+  .hero-cta-group,
+  .keepsake-buttons,
+  .share-strip {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .footer-actions .btn {
+    width: auto;
+  }
+
+  .blessing-section,
+  .countdown-section,
+  .events-section,
+  .venue-section,
+  .keepsake-section,
+  .duas-section {
+    padding: 68px 0;
+  }
+
+  .family-section {
+    padding: 12px 0 68px;
+  }
+
+  .dua-form-card {
+    padding: 24px 18px;
+  }
+
+  .gf-sep {
+    display: none;
+  }
+
+  .gf-line {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 4px;
+  }
+}
+
+@media (max-width: 380px) {
+  .curtain-names {
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .person-name {
+    font-size: 1.24rem;
+  }
+
+  .hero-date-ribbon {
+    font-size: 0.68rem;
+    padding: 9px 14px;
+  }
+}

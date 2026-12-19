@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" width="260" height="180">
+  <defs>
+    <linearGradient id="crescGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F1DCAA"/>
+      <stop offset="50%" stop-color="#D4AF72"/>
+      <stop offset="100%" stop-color="#A88244"/>
+    </linearGradient>
+    <radialGradient id="moonHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F2D79B" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#F2D79B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="130" cy="88" r="64" fill="url(#moonHalo)"/>
+  <!-- Crescent moon -->
+  <path d="M140 34 a52 52 0 1 0 38 86 a42 42 0 1 1 -38 -86 z" fill="url(#crescGold)"/>
+  <!-- Twinkling 8-point stars -->
+  <path d="M174 52 l3.2 8.2 8.2 3.2-8.2 3.2-3.2 8.2-3.2-8.2-8.2-3.2 8.2-3.2z" fill="url(#crescGold)"/>
+  <path d="M204 88 l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#E7CA92" opacity="0.85"/>
+  <path d="M62 60 l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#E7CA92" opacity="0.75"/>
+  <path d="M88 140 l1.5 3.8 3.8 1.5-3.8 1.5-1.5 3.8-1.5-3.8-3.8-1.5 3.8-1.5z" fill="#D4AF72" opacity="0.7"/>
+  <circle cx="192" cy="36" r="2" fill="#E7CA92"/>
+  <circle cx="48" cy="116" r="1.8" fill="#E7CA92" opacity="0.8"/>
+  <circle cx="216" cy="128" r="1.6" fill="#D4AF72" opacity="0.7"/>
+</svg>

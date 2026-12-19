@@ -1,0 +1,154 @@
+/* ==========================================================================
+   ANIMATIONS & SCROLL REVEAL SYSTEM
+   Pure CSS3 Keyframes & Transitions
+   ========================================================================== */
+
+@keyframes lanternSway {
+  0%, 100% {
+    transform: rotate(-3.2deg);
+  }
+  50% {
+    transform: rotate(3.2deg);
+  }
+}
+
+@keyframes sealPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48), 0 0 0 0 rgba(212, 175, 114, 0.42), inset 0 2px 6px rgba(255, 255, 255, 0.65);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.52), 0 0 0 14px rgba(212, 175, 114, 0), inset 0 2px 6px rgba(255, 255, 255, 0.78);
+  }
+}
+
+@keyframes hintBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes scrollPulse {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top center;
+    opacity: 0;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top center;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    transform-origin: bottom center;
+    opacity: 0;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes eqBar {
+  0%, 100% {
+    height: 4px;
+  }
+  50% {
+    height: 14px;
+  }
+}
+
+@keyframes digitFlip {
+  0% {
+    transform: scale(0.92) translateY(3px);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes goldBurst {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.2) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.burst-particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--sz, 8px);
+  height: var(--sz, 8px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF8DC 0%, #D4AF72 60%, rgba(212, 175, 114, 0) 100%);
+  box-shadow: 0 0 10px rgba(241, 220, 170, 0.85);
+  animation: goldBurst var(--dur, 1.1s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cd-value.is-ticking {
+  animation: digitFlip 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Intersection Observer Scroll Reveal */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger helpers inside hero and grids */
+.hero-arch-content .reveal-item:nth-child(2) { transition-delay: 0.08s; }
+.hero-arch-content .reveal-item:nth-child(3) { transition-delay: 0.14s; }
+.hero-arch-content .reveal-item:nth-child(4) { transition-delay: 0.2s; }
+.hero-arch-content .reveal-item:nth-child(5) { transition-delay: 0.26s; }
+.hero-arch-content .reveal-item:nth-child(6) { transition-delay: 0.32s; }
+.hero-arch-content .reveal-item:nth-child(7) { transition-delay: 0.4s; }
+.hero-arch-content .reveal-item:nth-child(8) { transition-delay: 0.48s; }
+.hero-arch-content .reveal-item:nth-child(9) { transition-delay: 0.56s; }
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+  }
+
+  .ambient-particles {
+    display: none;
+  }
+}

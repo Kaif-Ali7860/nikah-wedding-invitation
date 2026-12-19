@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="goldFav" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EED7A6"/>
+      <stop offset="50%" stop-color="#C6A46A"/>
+      <stop offset="100%" stop-color="#9A763B"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#70283F"/>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="none" stroke="url(#goldFav)" stroke-width="1.5" stroke-opacity="0.82"/>
+  <path d="M35.5 16a16 16 0 1 0 12.2 26.2A13.5 13.5 0 1 1 35.5 16z" fill="url(#goldFav)"/>
+  <path d="M44 18l1.6 3.7 3.9 1.3-3.9 1.3L44 28l-1.6-3.7-3.9-1.3 3.9-1.3L44 18z" fill="#FFF9EF"/>
+</svg>

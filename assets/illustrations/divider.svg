@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 36" width="360" height="36">
+  <defs>
+    <linearGradient id="divGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4AF72" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#D4AF72" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#E7CA92" stop-opacity="1"/>
+      <stop offset="72%" stop-color="#D4AF72" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#D4AF72" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <line x1="8" y1="18" x2="148" y2="18" stroke="url(#divGrad)" stroke-width="1.2"/>
+  <line x1="212" y1="18" x2="352" y2="18" stroke="url(#divGrad)" stroke-width="1.2"/>
+  <!-- Center 8-point star motif -->
+  <g transform="translate(180 18)" fill="none" stroke="#C6A46A" stroke-width="1.2">
+    <rect x="-8" y="-8" width="16" height="16"/>
+    <rect x="-8" y="-8" width="16" height="16" transform="rotate(45)"/>
+    <circle cx="0" cy="0" r="2.8" fill="#70283F" stroke="none"/>
+  </g>
+  <circle cx="156" cy="18" r="2.2" fill="#C6A46A"/>
+  <circle cx="204" cy="18" r="2.2" fill="#C6A46A"/>
+</svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <linearGradient id="nikBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#84314B"/>
+      <stop offset="50%" stop-color="#70283F"/>
+      <stop offset="100%" stop-color="#471626"/>
+    </linearGradient>
+    <linearGradient id="nikArchSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9EF"/>
+      <stop offset="62%" stop-color="#F2E5CF"/>
+      <stop offset="100%" stop-color="#E4D2B3"/>
+    </linearGradient>
+    <linearGradient id="nikGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0DBAB"/>
+      <stop offset="52%" stop-color="#C6A46A"/>
+      <stop offset="100%" stop-color="#9A763B"/>
+    </linearGradient>
+    <radialGradient id="cresGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF5D4" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#E8CFA0" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#E8CFA0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rich Maroon Background -->
+  <rect width="640" height="480" fill="url(#nikBg)"/>
+
+  <!-- Subtle Geometric Gold Spandrels -->
+  <g fill="none" stroke="#C6A46A" stroke-opacity="0.28" stroke-width="1">
+    <rect x="24" y="24" width="592" height="432"/>
+    <rect x="34" y="34" width="572" height="412" stroke-opacity="0.45"/>
+    <!-- Left & Right lattice medallions -->
+    <g transform="translate(88 128)">
+      <circle r="32"/>
+      <rect x="-22" y="-22" width="44" height="44"/>
+      <rect x="-22" y="-22" width="44" height="44" transform="rotate(45)"/>
+    </g>
+    <g transform="translate(552 128)">
+      <circle r="32"/>
+      <rect x="-22" y="-22" width="44" height="44"/>
+      <rect x="-22" y="-22" width="44" height="44" transform="rotate(45)"/>
+    </g>
+    <g transform="translate(88 332)">
+      <circle r="24"/>
+      <rect x="-16" y="-16" width="32" height="32" transform="rotate(45)"/>
+    </g>
+    <g transform="translate(552 332)">
+      <circle r="24"/>
+      <rect x="-16" y="-16" width="32" height="32" transform="rotate(45)"/>
+    </g>
+  </g>
+
+  <!-- Ornate Pointed Islamic Arch Window -->
+  <path d="M148 480 L148 250 Q148 136 244 96 Q296 74 320 48 Q344 74 396 96 Q492 136 492 250 L492 480 Z"
+        fill="url(#nikArchSky)" stroke="url(#nikGold)" stroke-width="4.2"/>
+  <path d="M164 480 L164 256 Q164 150 252 112 Q298 92 320 68 Q342 92 388 112 Q476 150 476 256 L476 480 Z"
+        fill="none" stroke="#70283F" stroke-opacity="0.35" stroke-width="1.4"/>
+
+  <!-- Luminous Halo & Crescent Moon -->
+  <circle cx="320" cy="196" r="88" fill="url(#cresGlow)"/>
+  <path d="M332 138 a54 54 0 1 0 38 90 a43 43 0 1 1 -38 -90 z" fill="url(#nikGold)"/>
+  <!-- Eight-Point Stars -->
+  <g fill="url(#nikGold)">
+    <path d="M366 156 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z"/>
+    <path d="M254 188 l2.2 5.4 5.4 2.2 -5.4 2.2 -2.2 5.4 -2.2 -5.4 -5.4 -2.2 5.4 -2.2 z" opacity="0.8"/>
+    <path d="M392 222 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z" opacity="0.75"/>
+  </g>
+
+  <!-- Hanging Brass Lanterns Inside Arch -->
+  <g transform="translate(226 112)">
+    <line x1="0" y1="0" x2="0" y2="96" stroke="#C6A46A" stroke-width="1.4"/>
+    <path d="M-10 104 L10 104 L16 128 L10 150 L-10 150 L-16 128 Z" fill="#70283F" fill-opacity="0.18" stroke="url(#nikGold)" stroke-width="1.6"/>
+    <path d="M-10 104 Q0 92 10 104" fill="url(#nikGold)"/>
+    <circle cx="0" cy="126" r="6" fill="#F2CE7E" opacity="0.9"/>
+    <path d="M-7 150 L7 150 L0 164 Z" fill="url(#nikGold)"/>
+  </g>
+
+  <g transform="translate(414 112)">
+    <line x1="0" y1="0" x2="0" y2="96" stroke="#C6A46A" stroke-width="1.4"/>
+    <path d="M-10 104 L10 104 L16 128 L10 150 L-10 150 L-16 128 Z" fill="#70283F" fill-opacity="0.18" stroke="url(#nikGold)" stroke-width="1.6"/>
+    <path d="M-10 104 Q0 92 10 104" fill="url(#nikGold)"/>
+    <circle cx="0" cy="126" r="6" fill="#F2CE7E" opacity="0.9"/>
+    <path d="M-7 150 L7 150 L0 164 Z" fill="url(#nikGold)"/>
+  </g>
+
+  <!-- Floral Garland in Garden Dusk Sage & Maroon Rosebuds along Arch -->
+  <g opacity="0.92">
+    <path d="M180 218 C164 196 176 174 198 180 C192 198 188 210 180 218 Z" fill="#879584"/>
+    <path d="M214 170 C200 148 216 128 236 138 C230 154 222 164 214 170 Z" fill="#879584"/>
+    <path d="M460 218 C476 196 464 174 442 180 C448 198 452 210 460 218 Z" fill="#879584"/>
+    <path d="M426 170 C440 148 424 128 404 138 C410 154 418 164 426 170 Z" fill="#879584"/>
+    <circle cx="204" cy="184" r="9" fill="#70283F"/>
+    <circle cx="204" cy="184" r="4.5" fill="#E8DCC8"/>
+    <circle cx="436" cy="184" r="9" fill="#70283F"/>
+    <circle cx="436" cy="184" r="4.5" fill="#E8DCC8"/>
+    <circle cx="320" cy="68" r="10" fill="#70283F" stroke="#C6A46A" stroke-width="1.4"/>
+    <circle cx="320" cy="68" r="4" fill="#FFF9EF"/>
+  </g>
+
+  <!-- Lower Geometric Medallion Inside Arch -->
+  <g transform="translate(320 356)">
+    <line x1="-112" y1="0" x2="-34" y2="0" stroke="#C6A46A" stroke-width="1.5"/>
+    <line x1="34" y1="0" x2="112" y2="0" stroke="#C6A46A" stroke-width="1.5"/>
+    <rect x="-18" y="-18" width="36" height="36" fill="#70283F" fill-opacity="0.12" stroke="#70283F" stroke-width="1.4"/>
+    <rect x="-18" y="-18" width="36" height="36" fill="#70283F" fill-opacity="0.12" stroke="#C6A46A" stroke-width="1.4" transform="rotate(45)"/>
+    <circle r="6" fill="#70283F"/>
+    <circle r="2.6" fill="#FFF9EF"/>
+  </g>
+</svg>
