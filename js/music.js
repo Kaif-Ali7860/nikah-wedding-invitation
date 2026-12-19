@@ -1,16 +1,14 @@
 /* ==========================================================================
-   MUSIC MODULE — "Jashn-e-Bahaara" Instrumental (Desktop + Android Chrome)
+   MUSIC MODULE — "Jashn-e-Bahaara" Instrumental (Header Play/Pause Button)
    File: assets/audio/Jashne Bahara Hai Instrumental.mp3
-   Encoding verified: MPEG-1 Layer III (MP3), 128 kbps, 44.1 kHz, Stereo
-   - Tries to autoplay immediately on page load; handles rejected play()
-     silently without showing any error to the guest.
-   - If autoplay is blocked, starts on the guest's first tap/click anywhere
-     on the opening screen (including pulling the ribbon), calling play()
-     synchronously inside the interaction handler before any delay.
-   - Keeps a discreet Play/Pause fallback icon showing Pause ONLY when the
-     audio is genuinely playing.
-   - Remembers if the guest pauses it during the visit so later taps,
-     scrolls, or language switches never restart playback.
+   - Button lives directly below the language selector (#header-music-btn)
+     on both mobile and desktop.
+   - Icon & aria-label ("Pause music" / "Play music") update strictly from
+     the <audio> element's real playback events (playing / pause / ended).
+   - Tapping Pause immediately pauses audio and remembers the pause for this
+     visit (sessionStorage + memory), disarming all first-tap listeners.
+   - Tapping Play starts or resumes playback from the exact currentTime.
+   - Attempts autoplay on load & arms first-tap fallback (never forces audio).
    - Never substitutes synthesized music.
    ========================================================================== */
 
@@ -23,7 +21,6 @@ window.WeddingMusic = (function () {
   const UNLOCK_EVENTS = ['click', 'touchend', 'pointerup', 'keydown'];
 
   let audio = null;
-  let isPlaying = false;
   let isUnavailable = false;
   let userPaused = false;
   let listenersArmed = false;
@@ -32,6 +29,10 @@ window.WeddingMusic = (function () {
     userPaused = sessionStorage.getItem(PAUSED_SESSION_KEY) === '1';
   } catch (_) {
     userPaused = false;
+  }
+
+  function isActuallyPlaying() {
+    return Boolean(audio && !audio.paused && !audio.ended);
   }
 
   function persistPaused(paused) {
@@ -45,23 +46,24 @@ window.WeddingMusic = (function () {
   }
 
   function getButton() {
-    return document.getElementById('music-floating-btn');
+    return document.getElementById('header-music-btn');
   }
 
   function updateUI() {
     const btn = getButton();
     if (!btn) return;
-    const label = isPlaying ? 'Pause music' : 'Play music';
-    btn.classList.toggle('is-playing', isPlaying);
-    btn.setAttribute('aria-pressed', String(isPlaying));
-    btn.setAttribute('aria-label', label);
-    btn.setAttribute('title', label);
-  }
+    const playing = isActuallyPlaying();
+    const labelEl = document.getElementById('header-music-label');
+    const shortText = playing
+      ? (window.WeddingTranslations ? window.WeddingTranslations.get('musicPauseShort') : 'Pause')
+      : (window.WeddingTranslations ? window.WeddingTranslations.get('musicPlayShort') : 'Play');
+    const ariaText = playing ? 'Pause music' : 'Play music';
 
-  function syncPlayingFromElement() {
-    isPlaying = Boolean(audio && !audio.paused && !audio.ended);
-    if (isPlaying) disarmListeners();
-    updateUI();
+    btn.classList.toggle('is-playing', playing);
+    btn.setAttribute('aria-pressed', String(playing));
+    btn.setAttribute('aria-label', ariaText);
+    btn.setAttribute('title', ariaText);
+    if (labelEl) labelEl.textContent = shortText;
   }
 
   function disarmListeners() {
@@ -73,7 +75,7 @@ window.WeddingMusic = (function () {
   }
 
   function armListeners() {
-    if (listenersArmed || isPlaying || userPaused || isUnavailable) return;
+    if (listenersArmed || isActuallyPlaying() || userPaused || isUnavailable) return;
     listenersArmed = true;
     UNLOCK_EVENTS.forEach((evt) => {
       document.addEventListener(evt, onFirstUserGesture, { capture: true, passive: true });
@@ -81,16 +83,21 @@ window.WeddingMusic = (function () {
   }
 
   function onFirstUserGesture(e) {
-    if (userPaused || isPlaying || isUnavailable) {
+    if (userPaused || isActuallyPlaying() || isUnavailable) {
       disarmListeners();
       return;
     }
-    // Let the explicit Play/Pause button handle its own click cleanly
-    if (e.target && e.target.closest && e.target.closest('#music-floating-btn')) {
+    if (e.target && e.target.closest && e.target.closest('#header-music-btn')) {
       return;
     }
-    // Call audio.play() directly inside the user interaction handler (no delay)
     attemptPlay();
+  }
+
+  function syncFromElement() {
+    if (isActuallyPlaying()) {
+      disarmListeners();
+    }
+    updateUI();
   }
 
   function ensureAudio() {
@@ -108,18 +115,12 @@ window.WeddingMusic = (function () {
     audio.muted = false;
     audio.volume = GENTLE_VOLUME;
 
-    audio.addEventListener('playing', syncPlayingFromElement);
-    audio.addEventListener('play', syncPlayingFromElement);
-    audio.addEventListener('pause', () => {
-      isPlaying = false;
-      updateUI();
-    });
-    audio.addEventListener('ended', () => {
-      isPlaying = false;
-      updateUI();
-    });
+    // UI strictly reflects actual audio element state changes
+    audio.addEventListener('playing', syncFromElement);
+    audio.addEventListener('play', syncFromElement);
+    audio.addEventListener('pause', syncFromElement);
+    audio.addEventListener('ended', syncFromElement);
     audio.addEventListener('error', () => {
-      isPlaying = false;
       isUnavailable = true;
       disarmListeners();
       updateUI();
@@ -133,9 +134,8 @@ window.WeddingMusic = (function () {
     const player = ensureAudio();
     if (!player) return;
 
-    // Never drop a real user tap due to an earlier pending promise
     if (!player.paused && !player.ended) {
-      syncPlayingFromElement();
+      syncFromElement();
       return;
     }
 
@@ -146,21 +146,19 @@ window.WeddingMusic = (function () {
     try {
       promise = player.play();
     } catch (_) {
-      isPlaying = false;
-      updateUI();
-      armListeners();
+      syncFromElement();
+      if (!userPaused && !isUnavailable) armListeners();
       return;
     }
 
     if (promise && typeof promise.then === 'function') {
       promise
         .then(() => {
-          syncPlayingFromElement();
+          syncFromElement();
         })
         .catch(() => {
-          // Silently handle blocked autoplay — keep Play icon and wait for user gesture
-          isPlaying = false;
-          updateUI();
+          // Blocked — keep Play icon and arm first-tap fallback
+          syncFromElement();
           if (!userPaused && !isUnavailable) armListeners();
         });
     }
@@ -170,22 +168,21 @@ window.WeddingMusic = (function () {
     const player = ensureAudio();
     if (!player || isUnavailable) return;
 
-    if (isPlaying) {
+    if (!player.paused && !player.ended) {
+      // Guest chose to pause — keep it paused and disarm first-tap unlock
       persistPaused(true);
       disarmListeners();
       player.pause();
-      isPlaying = false;
-      updateUI();
     } else {
+      // Guest chose to play / resume from current position
       persistPaused(false);
       disarmListeners();
       attemptPlay();
     }
   }
 
-  // Called synchronously inside the ribbon/open user gesture handler
   function autoStartOnUnlock() {
-    if (userPaused || isPlaying || isUnavailable) return;
+    if (userPaused || isActuallyPlaying() || isUnavailable) return;
     attemptPlay();
   }
 
@@ -196,10 +193,10 @@ window.WeddingMusic = (function () {
     }
 
     ensureAudio();
+    document.addEventListener('wedding:langchange', updateUI);
     updateUI();
 
     if (!userPaused) {
-      // Arm strong interaction events AND try autoplay immediately on load
       armListeners();
       attemptPlay();
     }
