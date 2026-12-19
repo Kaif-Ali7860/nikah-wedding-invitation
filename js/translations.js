@@ -111,7 +111,7 @@ window.WeddingTranslations = (function () {
       toastDuaAdded: 'JazakAllah Khair — your blessing has been added',
       musicPlay: 'Play Music',
       musicPause: 'Pause Music',
-      toastAudioUnavailable: 'Add your authorized audio at assets/audio/jashn-e-bahaara-instrumental.mp3',
+      toastAudioUnavailable: 'Audio file could not be loaded: assets/audio/Jashne Bahara Hai Instrumental.mp3',
       countdownStarted: 'Alhamdulillah — the blessed Nikah ceremony has begun!',
       countdownPassed: 'May Allah continue to bless the couple forever. Ameen.'
     },
@@ -220,7 +220,7 @@ window.WeddingTranslations = (function () {
       toastDuaAdded: 'جزاک اللہ خیر — آپ کی دعا شامل کر دی گئی',
       musicPlay: 'موسیقی چلائیں',
       musicPause: 'موسیقی روکیں',
-      toastAudioUnavailable: 'مجاز آڈیو فائل assets/audio/jashn-e-bahaara-instrumental.mp3 میں رکھیں',
+      toastAudioUnavailable: 'آڈیو فائل لوڈ نہیں ہو سکی: assets/audio/Jashne Bahara Hai Instrumental.mp3',
       countdownStarted: 'الحمد للہ — یہ بابرکت تقریبِ نکاح شروع ہو چکی ہے!',
       countdownPassed: 'اللہ تعالیٰ اس جوڑے کو ہمیشہ خوش و آباد رکھے۔ آمین۔'
     },
@@ -329,7 +329,7 @@ window.WeddingTranslations = (function () {
       toastDuaAdded: 'జజాకల్లాహ్ ఖైర్ — మీ దుఆ జోడించబడింది',
       musicPlay: 'సంగీతం ప్లే',
       musicPause: 'సంగీతం ఆపు',
-      toastAudioUnavailable: 'మీ ఆడియో ఫైల్‌ను assets/audio/jashn-e-bahaara-instrumental.mp3 వద్ద ఉంచండి',
+      toastAudioUnavailable: 'ఆడియో ఫైల్ లోడ్ కాలేదు: assets/audio/Jashne Bahara Hai Instrumental.mp3',
       countdownStarted: 'అల్హమ్దులిల్లాహ్ — ఈ శుభ నికాహ్ వేడుక ప్రారంభమైంది!',
       countdownPassed: 'అల్లాహ్ ఈ జంటను ఎల్లప్పుడూ ఆశీర్వదించుగాక. ఆమీన్.'
     }

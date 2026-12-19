@@ -156,23 +156,23 @@
   }
 }
 
-/* Faint animated living geometric background (behind content, calm pace) */
+/* Animated living geometric background (behind content, calm & visible) */
 .hero-pattern,
 .events-bg-pattern {
-  animation: geometricDrift 68s linear infinite;
+  animation: geometricDrift 32s linear infinite;
   will-change: background-position;
 }
 
 .dark-pattern {
-  animation: geometricDriftDark 78s linear infinite;
+  animation: geometricDriftDark 38s linear infinite;
   will-change: background-position;
 }
 
-/* Sequential Bride & Groom Name Reveal — plays ONCE after opening */
+/* Sequential Bride & Groom Name Reveal — plays ONCE after doors open */
 .seq-item {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(24px);
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
@@ -181,28 +181,35 @@
   transform: translateY(0);
 }
 
-.couple-names-block.is-revealed .seq-bride-role { transition-delay: 0.25s; }
-.couple-names-block.is-revealed .seq-bride-name { transition-delay: 0.35s; }
-.couple-names-block.is-revealed .seq-bride-parents { transition-delay: 0.9s; }
-.couple-names-block.is-revealed .seq-amp { transition-delay: 1.2s; }
-.couple-names-block.is-revealed .seq-groom-role { transition-delay: 1.5s; }
-.couple-names-block.is-revealed .seq-groom-name { transition-delay: 1.6s; }
-.couple-names-block.is-revealed .seq-groom-parents { transition-delay: 2.15s; }
+.seq-amp {
+  transform: translateY(12px) scale(0.84);
+}
 
-/* Subtle readable champagne-gold shimmer across each name once revealed */
+.couple-names-block.is-revealed .seq-amp {
+  transform: translateY(0) scale(1);
+}
+
+.couple-names-block.is-revealed .seq-bride-role { transition-delay: 0.1s; }
+.couple-names-block.is-revealed .seq-bride-name { transition-delay: 0.2s; }
+.couple-names-block.is-revealed .seq-bride-parents { transition-delay: 0.9s; }
+.couple-names-block.is-revealed .seq-amp { transition-delay: 1.3s; }
+.couple-names-block.is-revealed .seq-groom-role { transition-delay: 1.6s; }
+.couple-names-block.is-revealed .seq-groom-name { transition-delay: 1.7s; }
+.couple-names-block.is-revealed .seq-groom-parents { transition-delay: 2.4s; }
+
+/* Luminous champagne-gold shimmer sweep across each name once revealed */
 .person-name.gold-foil-text {
   background: linear-gradient(
-    112deg,
+    108deg,
     #4A1727 0%,
-    #70283F 28%,
-    #174D3E 42%,
-    #C6A46A 49%,
-    #EAD5A8 50%,
-    #C6A46A 51%,
-    #70283F 62%,
-    #4A1727 100%
+    #70283F 32%,
+    #C6A46A 45%,
+    #FFF3CF 50%,
+    #C6A46A 55%,
+    #70283F 68%,
+    #174D3E 100%
   );
-  background-size: 280% 100%;
+  background-size: 300% 100%;
   background-position: 100% 50%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -210,11 +217,11 @@
 }
 
 .couple-names-block.is-revealed .seq-bride-name {
-  animation: goldShimmerSweep 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.55s 1 forwards;
+  animation: goldShimmerSweep 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s 1 forwards;
 }
 
 .couple-names-block.is-revealed .seq-groom-name {
-  animation: goldShimmerSweep 2.4s cubic-bezier(0.22, 1, 0.36, 1) 1.8s 1 forwards;
+  animation: goldShimmerSweep 2.1s cubic-bezier(0.22, 1, 0.36, 1) 1.95s 1 forwards;
 }
 
 /* Respect Reduced Motion */

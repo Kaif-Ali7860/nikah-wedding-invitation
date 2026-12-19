@@ -8,8 +8,8 @@
 window.WeddingMusic = (function () {
   'use strict';
 
-  const AUDIO_SRC = 'assets/audio/jashn-e-bahaara-instrumental.mp3';
-  const GENTLE_VOLUME = 0.28;
+  const AUDIO_SRC = 'assets/audio/Jashne%20Bahara%20Hai%20Instrumental.mp3';
+  const GENTLE_VOLUME = 0.30;
 
   let audio = null;
   let isPlaying = false;
@@ -77,7 +77,7 @@ window.WeddingMusic = (function () {
     errorNotified = true;
     if (window.WeddingUI && window.WeddingUI.showToast) {
       window.WeddingUI.showToast(
-        t('toastAudioUnavailable', 'Audio file not added yet: assets/audio/jashn-e-bahaara-instrumental.mp3')
+        t('toastAudioUnavailable', 'Audio file could not be loaded: assets/audio/Jashne Bahara Hai Instrumental.mp3')
       );
     }
   }

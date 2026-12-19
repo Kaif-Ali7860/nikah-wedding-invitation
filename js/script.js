@@ -80,11 +80,12 @@ window.WeddingUI = (function () {
       if (block) block.classList.add('is-revealed');
     }
 
+    // Wait until the 3D gatefold doors visibly clear before starting the sequential reveal
     document.addEventListener('wedding:opened', () => {
       document.querySelectorAll('#hero .reveal-item').forEach((el) => {
         el.classList.add('is-visible');
       });
-      revealCoupleNamesOnce();
+      setTimeout(revealCoupleNamesOnce, 620);
     });
 
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -141,36 +142,41 @@ window.WeddingUI = (function () {
     }
 
     function createDots() {
-      const count = Math.min(34, Math.max(16, Math.floor(window.innerWidth / 44)));
+      const count = Math.min(48, Math.max(24, Math.floor(window.innerWidth / 28)));
       dots = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: 1 + Math.random() * 2.1,
-        vy: -(0.09 + Math.random() * 0.16),
-        vx: (Math.random() - 0.5) * 0.11,
-        alpha: 0.18 + Math.random() * 0.36,
-        phase: Math.random() * Math.PI * 2
+        r: 1.8 + Math.random() * 3.4,
+        vy: -(0.22 + Math.random() * 0.38),
+        vx: (Math.random() - 0.5) * 0.14,
+        alpha: 0.35 + Math.random() * 0.45,
+        phase: Math.random() * Math.PI * 2,
+        sway: 0.25 + Math.random() * 0.45
       }));
     }
 
     function draw() {
       ctx.clearRect(0, 0, width, height);
       dots.forEach((d) => {
-        d.x += d.vx;
+        d.phase += 0.018;
+        d.x += d.vx + Math.sin(d.phase) * d.sway * 0.35;
         d.y += d.vy;
-        d.phase += 0.015;
 
-        if (d.y < -12) {
-          d.y = height + 12;
+        if (d.y < -16) {
+          d.y = height + 16;
           d.x = Math.random() * width;
         }
-        if (d.x < -12) d.x = width + 12;
-        if (d.x > width + 12) d.x = -12;
+        if (d.x < -16) d.x = width + 16;
+        if (d.x > width + 16) d.x = -16;
 
-        const twinkle = d.alpha * (0.65 + 0.35 * Math.sin(d.phase));
-        ctx.fillStyle = `rgba(198, 164, 106, ${twinkle.toFixed(3)})`;
+        const twinkle = d.alpha * (0.62 + 0.38 * Math.sin(d.phase));
+        const glow = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 2.2);
+        glow.addColorStop(0, `rgba(244, 224, 168, ${Math.min(0.9, twinkle * 1.15).toFixed(3)})`);
+        glow.addColorStop(0.45, `rgba(198, 164, 106, ${twinkle.toFixed(3)})`);
+        glow.addColorStop(1, 'rgba(198, 164, 106, 0)');
+        ctx.fillStyle = glow;
         ctx.beginPath();
-        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.arc(d.x, d.y, d.r * 2.2, 0, Math.PI * 2);
         ctx.fill();
       });
 
