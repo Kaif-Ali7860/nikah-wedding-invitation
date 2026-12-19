@@ -71,12 +71,25 @@ window.WeddingUI = (function () {
 
     items.forEach((el) => observer.observe(el));
 
-    // Guarantee hero elements reveal gracefully right after gatefold opens
+    // Reveal hero elements & trigger the sequential couple name shimmer ONCE on open
+    let namesAnimated = false;
+    function revealCoupleNamesOnce() {
+      if (namesAnimated) return;
+      namesAnimated = true;
+      const block = document.getElementById('couple-names-block');
+      if (block) block.classList.add('is-revealed');
+    }
+
     document.addEventListener('wedding:opened', () => {
       document.querySelectorAll('#hero .reveal-item').forEach((el) => {
         el.classList.add('is-visible');
       });
+      revealCoupleNamesOnce();
     });
+
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      revealCoupleNamesOnce();
+    }
   }
 
   /* ---------------------------------------------------------
@@ -132,10 +145,10 @@ window.WeddingUI = (function () {
       dots = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: 1 + Math.random() * 2.2,
-        vy: -(0.14 + Math.random() * 0.28),
-        vx: (Math.random() - 0.5) * 0.16,
-        alpha: 0.22 + Math.random() * 0.45,
+        r: 1 + Math.random() * 2.1,
+        vy: -(0.09 + Math.random() * 0.16),
+        vx: (Math.random() - 0.5) * 0.11,
+        alpha: 0.18 + Math.random() * 0.36,
         phase: Math.random() * Math.PI * 2
       }));
     }

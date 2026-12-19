@@ -229,26 +229,26 @@
               The <strong>MOHAMMAD Family</strong> of Visakhapatnam cordially invites you and your family to grace the auspicious Nikah ceremony of
             </p>
 
-            <!-- Couple Names — Bride presented first from Bride's family side -->
-            <div class="couple-names-block reveal-item">
+            <!-- Couple Names — Sequential reveal after opening, never replayed on scroll -->
+            <div class="couple-names-block" id="couple-names-block">
               <div class="person-entry">
-                <span class="person-role" data-i18n="brideLabel">Bride</span>
-                <h1 class="person-name gold-foil-text">Mohammad Farhath Naaz</h1>
-                <p class="person-parentage-subtle" data-i18n="brideParentsSubtle">
+                <span class="person-role seq-item seq-bride-role" data-i18n="brideLabel">Bride</span>
+                <h1 class="person-name gold-foil-text seq-item seq-bride-name">Mohammad Farhath Naaz</h1>
+                <p class="person-parentage-subtle seq-item seq-bride-parents" data-i18n="brideParentsSubtle">
                   Daughter of Mohammad Ali Pasha &amp; Haseena Sultana
                 </p>
               </div>
 
-              <div class="couple-ampersand" aria-hidden="true">
+              <div class="couple-ampersand seq-item seq-amp" aria-hidden="true">
                 <span class="amp-line"></span>
                 <span class="amp-symbol">&amp;</span>
                 <span class="amp-line"></span>
               </div>
 
               <div class="person-entry">
-                <span class="person-role" data-i18n="groomLabel">Groom</span>
-                <h2 class="person-name gold-foil-text">Mohammad Nooruddin Shakhadari</h2>
-                <p class="person-parentage-subtle" data-i18n="groomParentsSubtle">
+                <span class="person-role seq-item seq-groom-role" data-i18n="groomLabel">Groom</span>
+                <h2 class="person-name gold-foil-text seq-item seq-groom-name">Mohammad Nooruddin Shakhadari</h2>
+                <p class="person-parentage-subtle seq-item seq-groom-parents" data-i18n="groomParentsSubtle">
                   Son of Mr. Saleha (Aabid) &amp; Mrs. Safia Khanam
                 </p>
               </div>
@@ -717,6 +717,14 @@
 
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Visible Floating Music Play / Pause Control (hidden until invitation opens) -->
+  <button type="button" id="music-floating-btn" class="music-floating-btn" aria-label="Play or pause background music" aria-pressed="false">
+    <span class="equalizer" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span class="music-floating-label" id="music-floating-label" data-i18n="musicPlay">Play Music</span>
+  </button>
 
   <!-- Hidden canvas used by js/pdf.js to generate high-resolution PNG invitation keepsake -->
   <canvas id="keepsake-canvas" width="1200" height="1680" hidden></canvas>

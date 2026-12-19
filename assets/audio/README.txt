@@ -1,9 +1,14 @@
-# Optional Custom Audio
+# Audio Track Setup — "Jashn-e-Bahaara" Instrumental
 
-The website includes a built-in, serene ambient Islamic-inspired harmonic soundscape synthesized with the Web Audio API — no external audio file is required.
+No audio file is currently bundled in this folder so that no unlicensed recording is embedded or downloaded.
 
-If you would like to use your own soft instrumental nasheed or background track instead, place an MP3 file here named:
+To enable background music:
 
-`nasheed.mp3`
+1. Obtain an **authorized** instrumental MP3 recording of *"Jashn-e-Bahaara"*.
+2. Save it in this directory with the exact filename:
 
-Then update `USE_LOCAL_AUDIO = true` in `js/music.js` (or let the script auto-detect it).
+   `assets/audio/jashn-e-bahaara-instrumental.mp3`
+
+3. Commit and push the file (or reload the page locally).
+
+Playback in `js/music.js` will automatically start at a gentle volume (`0.28`, looped) only after the guest opens the invitation or taps **Play Music**, with full play/pause controls and graceful handling if the file is absent or blocked.
