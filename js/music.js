@@ -1,10 +1,12 @@
 /* ==========================================================================
    MUSIC MODULE — "Jashn-e-Bahaara" Instrumental Audio Player
    Uses authorized project audio: assets/audio/Jashne Bahara Hai Instrumental.mp3
-   - Starts synchronously inside the ribbon/open user gesture (no delay).
+   - Attempts autoplay immediately when the website opens (works wherever the
+     browser allows it).
+   - If the browser blocks unmuted autoplay on load, stays cleanly on the Play
+     icon (never falsely showing playing) and unlocks on the very first touch,
+     click, ribbon pull, or key press anywhere on the page.
    - Never substitutes synthesized music.
-   - If autoplay is blocked or audio is missing, shows Play icon cleanly with
-     no repeated retries and never reports playing when it isn't.
    - Remembers when a guest pauses during the visit (sessionStorage + memory)
      so scrolling, language switching, or replaying the ribbon won't restart it.
    ========================================================================== */
@@ -15,13 +17,14 @@ window.WeddingMusic = (function () {
   const AUDIO_SRC = 'assets/audio/Jashne%20Bahara%20Hai%20Instrumental.mp3';
   const GENTLE_VOLUME = 0.28;
   const PAUSED_SESSION_KEY = 'wedding_music_paused';
+  const GESTURE_EVENTS = ['pointerdown', 'touchstart', 'click', 'keydown'];
 
   let audio = null;
   let isPlaying = false;
   let isUnavailable = false;
-  let autoplayAttempted = false;
   let userPaused = false;
   let errorNotified = false;
+  let gestureArmed = false;
 
   try {
     userPaused = sessionStorage.getItem(PAUSED_SESSION_KEY) === '1';
@@ -62,15 +65,46 @@ window.WeddingMusic = (function () {
     });
   }
 
+  function disarmGestureListeners() {
+    if (!gestureArmed) return;
+    gestureArmed = false;
+    GESTURE_EVENTS.forEach((evt) => {
+      document.removeEventListener(evt, onFirstGesture, true);
+    });
+  }
+
+  function onFirstGesture(e) {
+    if (userPaused || isPlaying || isUnavailable) {
+      disarmGestureListeners();
+      return;
+    }
+    // Let the explicit Play/Pause buttons handle their own click directly
+    if (e.target && e.target.closest && e.target.closest('#music-toggle, #music-floating-btn')) {
+      return;
+    }
+    disarmGestureListeners();
+    attemptPlay(false);
+  }
+
+  function armGestureListeners() {
+    if (gestureArmed || userPaused || isPlaying || isUnavailable) return;
+    gestureArmed = true;
+    GESTURE_EVENTS.forEach((evt) => {
+      document.addEventListener(evt, onFirstGesture, { capture: true, passive: true });
+    });
+  }
+
   function ensureAudio() {
     if (audio || isUnavailable) return audio;
     audio = new Audio(AUDIO_SRC);
     audio.loop = true;
-    audio.preload = 'metadata';
+    audio.autoplay = true;
+    audio.preload = 'auto';
     audio.volume = GENTLE_VOLUME;
 
     audio.addEventListener('playing', () => {
       isPlaying = !audio.paused && !audio.ended;
+      if (isPlaying) disarmGestureListeners();
       updateUI();
     });
 
@@ -87,6 +121,7 @@ window.WeddingMusic = (function () {
     audio.addEventListener('error', () => {
       isPlaying = false;
       isUnavailable = true;
+      disarmGestureListeners();
       updateUI();
     });
 
@@ -120,6 +155,7 @@ window.WeddingMusic = (function () {
     } catch (_) {
       isPlaying = false;
       updateUI();
+      if (!explicitUserTap) armGestureListeners();
       return;
     }
 
@@ -127,14 +163,17 @@ window.WeddingMusic = (function () {
       promise
         .then(() => {
           isPlaying = !player.paused && !player.ended;
+          if (isPlaying) disarmGestureListeners();
           updateUI();
         })
         .catch(() => {
-          // Blocked or failed — stay in Play state and do NOT retry automatically
           isPlaying = false;
           updateUI();
           if (explicitUserTap && isUnavailable) {
             notifyMissingOnce(true);
+          } else if (!userPaused && !isUnavailable) {
+            // Browser blocked autoplay before user gesture — arm one-shot unlock
+            armGestureListeners();
           }
         });
     }
@@ -149,6 +188,7 @@ window.WeddingMusic = (function () {
   }
 
   function toggle() {
+    disarmGestureListeners();
     if (isPlaying) {
       persistPaused(true);
       pause();
@@ -160,21 +200,25 @@ window.WeddingMusic = (function () {
 
   // Called synchronously inside the ribbon/open user gesture handler
   function autoStartOnUnlock() {
-    if (userPaused || isPlaying || autoplayAttempted || isUnavailable) {
+    if (userPaused || isPlaying || isUnavailable) {
       return;
     }
-    autoplayAttempted = true;
+    disarmGestureListeners();
     attemptPlay(false);
   }
 
   function init() {
-    // Pre-create audio element quietly so play() executes instantly inside the opening gesture
     ensureAudio();
     getControls().forEach((btn) => {
       btn.addEventListener('click', toggle);
     });
     document.addEventListener('wedding:langchange', updateUI);
     updateUI();
+
+    // Try autoplaying immediately on page load (respecting user pause memory)
+    if (!userPaused) {
+      attemptPlay(false);
+    }
   }
 
   return { init, start: () => attemptPlay(true), stop: pause, toggle, autoStartOnUnlock };
