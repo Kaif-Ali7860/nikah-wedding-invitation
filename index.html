@@ -156,24 +156,23 @@
       </nav>
 
       <div class="header-actions">
-        <!-- Language Toggle + Centered Music Play/Pause Button -->
-        <div class="lang-music-stack">
-          <div class="lang-switcher" role="group" aria-label="Language selection">
-            <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">EN</button>
-            <button type="button" class="lang-btn" data-lang-btn="ur" aria-pressed="false" lang="ur">اردو</button>
-            <button type="button" class="lang-btn" data-lang-btn="te" aria-pressed="false" lang="te">తెలుగు</button>
-          </div>
-          <button type="button" id="header-music-btn" class="header-music-btn" aria-label="Play music" aria-pressed="false" title="Play music">
-            <svg class="icon-play" viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true">
-              <path d="M7.5 5v14l11-7z"></path>
-            </svg>
-            <svg class="icon-pause" viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true">
-              <rect x="6" y="5" width="4" height="14" rx="1"></rect>
-              <rect x="14" y="5" width="4" height="14" rx="1"></rect>
-            </svg>
-            <span class="header-music-label" id="header-music-label" data-i18n="musicPlayShort">Play</span>
-          </button>
+        <!-- Language Toggle -->
+        <div class="lang-switcher" role="group" aria-label="Language selection">
+          <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="ur" aria-pressed="false" lang="ur">اردو</button>
+          <button type="button" class="lang-btn" data-lang-btn="te" aria-pressed="false" lang="te">తెలుగు</button>
         </div>
+
+        <!-- Minimal Icon-Only Music Control (Play / Pause) -->
+        <button type="button" id="header-music-btn" class="icon-btn music-btn" aria-label="Play music" aria-pressed="false" title="Play music">
+          <svg class="icon-play" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <path d="M8.5 5.5v13l10-6.5z"></path>
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <rect x="6.5" y="5.5" width="3.8" height="13" rx="1"></rect>
+            <rect x="13.7" y="5.5" width="3.8" height="13" rx="1"></rect>
+          </svg>
+        </button>
 
         <!-- Download/Print Shortcut -->
         <button type="button" id="header-card-btn" class="icon-btn card-btn" aria-label="Download or print invitation card" title="Save invitation card">

@@ -109,8 +109,6 @@ window.WeddingTranslations = (function () {
       toastStorySaved: 'Instagram Story card download started',
       toastCalendarSaved: 'Nikah calendar invite (.ics) downloaded',
       toastDuaAdded: 'JazakAllah Khair — your blessing has been added',
-      musicPlayShort: 'Play',
-      musicPauseShort: 'Pause',
       countdownStarted: 'Alhamdulillah — the blessed Nikah ceremony has begun!',
       countdownPassed: 'May Allah continue to bless the couple forever. Ameen.'
     },
@@ -217,8 +215,6 @@ window.WeddingTranslations = (function () {
       toastStorySaved: 'انسٹاگرام اسٹوری کارڈ ڈاؤن لوڈ ہو رہا ہے',
       toastCalendarSaved: 'نکاح کی کیلنڈر دعوت محفوظ ہو گئی',
       toastDuaAdded: 'جزاک اللہ خیر — آپ کی دعا شامل کر دی گئی',
-      musicPlayShort: 'چلائیں',
-      musicPauseShort: 'روکیں',
       countdownStarted: 'الحمد للہ — یہ بابرکت تقریبِ نکاح شروع ہو چکی ہے!',
       countdownPassed: 'اللہ تعالیٰ اس جوڑے کو ہمیشہ خوش و آباد رکھے۔ آمین۔'
     },
@@ -325,8 +321,6 @@ window.WeddingTranslations = (function () {
       toastStorySaved: 'ఇన్‌స్టాగ్రామ్ స్టోరీ కార్డ్ డౌన్‌లోడ్ ప్రారంభమైంది',
       toastCalendarSaved: 'నికాహ్ క్యాలెండర్ ఆహ్వానం డౌన్‌లోడ్ అయింది',
       toastDuaAdded: 'జజాకల్లాహ్ ఖైర్ — మీ దుఆ జోడించబడింది',
-      musicPlayShort: 'ప్లే',
-      musicPauseShort: 'ఆపు',
       countdownStarted: 'అల్హమ్దులిల్లాహ్ — ఈ శుభ నికాహ్ వేడుక ప్రారంభమైంది!',
       countdownPassed: 'అల్లాహ్ ఈ జంటను ఎల్లప్పుడూ ఆశీర్వదించుగాక. ఆమీన్.'
     }

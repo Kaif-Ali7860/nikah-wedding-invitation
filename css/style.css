@@ -46,7 +46,7 @@
 
   /* Layout */
   --container-max: 1180px;
-  --header-h: 82px;
+  --header-h: 68px;
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 22px;
@@ -933,78 +933,17 @@ body:not(.curtain-locked) .site-header {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-
-.lang-music-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-}
-
-.header-music-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-width: 78px;
-  min-height: 26px;
-  padding: 4px 13px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--maroon-light) 0%, var(--maroon) 100%);
-  color: var(--ivory);
-  border: 1px solid var(--gold);
-  font-family: var(--font-display);
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  line-height: 1;
-  box-shadow: 0 3px 10px rgba(74, 23, 39, 0.22);
-  transition: background 0.25s ease, transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.header-music-btn:hover {
-  background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-deep) 100%);
-  border-color: var(--gold-light);
-  transform: translateY(-1px);
-}
-
-.header-music-btn.is-playing {
-  background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-deep) 100%);
-  border-color: var(--gold-light);
-  color: var(--gold-light);
-  box-shadow: 0 4px 12px rgba(74, 23, 39, 0.28);
-}
-
-.header-music-btn:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-}
-
-.header-music-btn .icon-pause {
-  display: none;
-}
-
-.header-music-btn.is-playing .icon-play {
-  display: none;
-}
-
-.header-music-btn.is-playing .icon-pause {
-  display: block;
-}
-
-.header-music-btn .icon-play {
-  transform: translateX(0.5px);
+  flex-shrink: 0;
 }
 
 .lang-switcher {
   display: inline-flex;
+  align-items: center;
   border: 1px solid var(--border-maroon);
   border-radius: 999px;
   padding: 2px;
   background: rgba(232, 220, 200, 0.56);
+  flex-shrink: 0;
 }
 
 .lang-btn {
@@ -1013,6 +952,7 @@ body:not(.curtain-locked) .site-header {
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--ink-muted);
+  white-space: nowrap;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -1024,19 +964,56 @@ body:not(.curtain-locked) .site-header {
 .icon-btn {
   width: 36px;
   height: 36px;
+  padding: 0;
+  flex-shrink: 0;
   border-radius: 50%;
-  border: 1px solid var(--border-maroon);
-  background: rgba(255, 249, 239, 0.9);
+  border: 1px solid var(--gold);
+  background: var(--ivory);
   color: var(--maroon);
-  display: grid;
-  place-items: center;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.18s var(--ease-luxury), box-shadow 0.22s ease;
 }
 
 .icon-btn:hover {
   background: var(--maroon);
   color: var(--ivory);
   border-color: var(--maroon);
+  box-shadow: 0 4px 12px rgba(74, 23, 39, 0.2);
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Minimal Icon-Only Play / Pause Toggle */
+.music-btn .icon-pause {
+  display: none;
+}
+
+.music-btn.is-playing .icon-play {
+  display: none;
+}
+
+.music-btn.is-playing .icon-pause {
+  display: block;
+}
+
+.music-btn .icon-play {
+  transform: translateX(0.8px);
+}
+
+.music-btn svg,
+.card-btn svg {
+  display: block;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================

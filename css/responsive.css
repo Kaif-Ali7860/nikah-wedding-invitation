@@ -66,7 +66,7 @@
 
 @media (max-width: 600px) {
   :root {
-    --header-h: 78px;
+    --header-h: 62px;
   }
 
   .container {
@@ -74,7 +74,11 @@
   }
 
   .header-inner {
-    padding: 0 14px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .header-actions {
     gap: 8px;
   }
 
@@ -85,13 +89,6 @@
   .lang-btn {
     padding: 4px 8px;
     font-size: 0.68rem;
-  }
-
-  .header-music-btn {
-    min-width: 72px;
-    min-height: 28px;
-    padding: 5px 12px;
-    font-size: 0.58rem;
   }
 
   .icon-btn {
@@ -282,16 +279,9 @@
     font-size: 0.62rem;
   }
 
-  .header-music-btn {
-    min-width: 72px;
-    min-height: 28px;
-    padding: 5px 12px;
-    font-size: 0.58rem;
-  }
-
   .icon-btn {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
   }
 
   .curtain-names {

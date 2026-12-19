@@ -53,17 +53,12 @@ window.WeddingMusic = (function () {
     const btn = getButton();
     if (!btn) return;
     const playing = isActuallyPlaying();
-    const labelEl = document.getElementById('header-music-label');
-    const shortText = playing
-      ? (window.WeddingTranslations ? window.WeddingTranslations.get('musicPauseShort') : 'Pause')
-      : (window.WeddingTranslations ? window.WeddingTranslations.get('musicPlayShort') : 'Play');
     const ariaText = playing ? 'Pause music' : 'Play music';
 
     btn.classList.toggle('is-playing', playing);
     btn.setAttribute('aria-pressed', String(playing));
     btn.setAttribute('aria-label', ariaText);
     btn.setAttribute('title', ariaText);
-    if (labelEl) labelEl.textContent = shortText;
   }
 
   function disarmListeners() {
@@ -193,7 +188,6 @@ window.WeddingMusic = (function () {
     }
 
     ensureAudio();
-    document.addEventListener('wedding:langchange', updateUI);
     updateUI();
 
     if (!userPaused) {
