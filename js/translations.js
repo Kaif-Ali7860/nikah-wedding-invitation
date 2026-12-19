@@ -85,7 +85,7 @@ window.WeddingTranslations = (function () {
       downloadPng: 'Download Card (PNG)',
       saveStoryCard: 'Save Instagram Story Card',
       shareWhatsApp: 'Share on WhatsApp',
-      storyUploadNote: 'Tip: The 1080 × 1920 Story card leaves space at the top and bottom so you can upload it directly to Instagram Stories and place your own link sticker to wedding.iamkaif.com.',
+      storyUploadNote: 'Tip: The 1080 × 1920 Story card leaves space at the top and bottom so you can upload it directly to Instagram Stories and place your own link sticker to iamkaif.in.',
       printPdf: 'Print / Save as PDF',
 
       duasEyebrow: 'Heartfelt Wishes',
@@ -103,7 +103,7 @@ window.WeddingTranslations = (function () {
       backToTop: 'Back to Top',
 
       toastAddressCopied: 'Venue address copied to clipboard',
-      toastLinkCopied: 'Public invitation link copied (wedding.iamkaif.com)',
+      toastLinkCopied: 'Public invitation link copied (iamkaif.in)',
       toastCardSaved: 'Keepsake PNG card downloaded',
       toastStorySaved: 'Instagram Story card download started',
       toastCalendarSaved: 'Nikah calendar invite (.ics) downloaded',
@@ -190,7 +190,7 @@ window.WeddingTranslations = (function () {
       downloadPng: 'کارڈ ڈاؤن لوڈ (PNG)',
       saveStoryCard: 'انسٹاگرام اسٹوری کارڈ محفوظ کریں',
       shareWhatsApp: 'واٹس ایپ پر شیئر کریں',
-      storyUploadNote: '1080 × 1920 اسٹوری کارڈ میں اوپر اور نیچے جگہ رکھی گئی ہے تاکہ آپ اسے خود انسٹاگرام اسٹوری پر اپ لوڈ کر کے wedding.iamkaif.com کا لنک اسٹیکر لگا سکیں۔',
+      storyUploadNote: '1080 × 1920 اسٹوری کارڈ میں اوپر اور نیچے جگہ رکھی گئی ہے تاکہ آپ اسے خود انسٹاگرام اسٹوری پر اپ لوڈ کر کے iamkaif.in کا لنک اسٹیکر لگا سکیں۔',
       printPdf: 'پرنٹ / پی ڈی ایف محفوظ کریں',
 
       duasEyebrow: 'نیک تمنائیں',
@@ -295,7 +295,7 @@ window.WeddingTranslations = (function () {
       downloadPng: 'కార్డ్ డౌన్‌లోడ్ (PNG)',
       saveStoryCard: 'ఇన్‌స్టాగ్రామ్ స్టోరీ కార్డ్ సేవ్ చేయండి',
       shareWhatsApp: 'వాట్సాప్‌లో షేర్ చేయండి',
-      storyUploadNote: '1080 × 1920 స్టోరీ కార్డ్‌లో పైన మరియు క్రింద ఖాళీ స్థలం ఉంచబడింది, తద్వారా మీరు దానిని ఇన్‌స్టాగ్రామ్ స్టోరీస్‌లో అప్‌లోడ్ చేసి wedding.iamkaif.com లింక్ స్టిక్కర్‌ను జోడించవచ్చు.',
+      storyUploadNote: '1080 × 1920 స్టోరీ కార్డ్‌లో పైన మరియు క్రింద ఖాళీ స్థలం ఉంచబడింది, తద్వారా మీరు దానిని ఇన్‌స్టాగ్రామ్ స్టోరీస్‌లో అప్‌లోడ్ చేసి iamkaif.in లింక్ స్టిక్కర్‌ను జోడించవచ్చు.',
       printPdf: 'ప్రింట్ / PDF సేవ్',
 
       duasEyebrow: 'హృదయపూర్వక శుభాకాంక్షలు',
@@ -313,7 +313,7 @@ window.WeddingTranslations = (function () {
       backToTop: 'పైకి వెళ్ళండి',
 
       toastAddressCopied: 'చిరునామా కాపీ చేయబడింది',
-      toastLinkCopied: 'ఆహ్వాన లింక్ కాపీ చేయబడింది (wedding.iamkaif.com)',
+      toastLinkCopied: 'ఆహ్వాన లింక్ కాపీ చేయబడింది (iamkaif.in)',
       toastCardSaved: 'ఆహ్వాన కార్డ్ డౌన్‌లోడ్ అయింది',
       toastStorySaved: 'ఇన్‌స్టాగ్రామ్ స్టోరీ కార్డ్ డౌన్‌లోడ్ ప్రారంభమైంది',
       toastCalendarSaved: 'నికాహ్ క్యాలెండర్ ఆహ్వానం డౌన్‌లోడ్ అయింది',

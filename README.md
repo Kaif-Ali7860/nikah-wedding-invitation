@@ -26,7 +26,7 @@ Simhachalam – 530028, Visakhapatnam.
 ## Key Features
 
 - **Interactive Draggable Ribbon & 3D Gatefold Doors (`js/ribbon.js`)**: Pull down the champagne-gold silk ribbon seal on rich maroon velvet doors (HTML5 Pointer Events) — or tap/click or press `Enter` — to trigger a golden particle burst and CSS 3D reveal.
-- **WhatsApp Preview & Social Sharing**: Open Graph & Twitter Card (`summary_large_image`) metadata pointing to `https://wedding.iamkaif.com/` and `assets/images/wedding-share.png` (`1200×630`), a vertical Instagram Story card at `assets/images/wedding-story.png` (`1080×1920`), **Share on WhatsApp**, **Share invitation** (Web Share API with Copy Link fallback using the public URL), and **Save Instagram Story Card**.
+- **WhatsApp Preview & Social Sharing**: Open Graph & Twitter Card (`summary_large_image`) metadata pointing to `https://iamkaif.in/` and `assets/images/wedding-share.png` (`1200×630`), a vertical Instagram Story card at `assets/images/wedding-story.png` (`1080×1920`), **Share on WhatsApp**, **Share invitation** (Web Share API with Copy Link fallback using the public URL), and **Save Instagram Story Card**.
 - **Live Countdown & Calendar Invite (`js/countdown.js`)**: Live Days/Hours/Minutes/Seconds timer targeting **Sunday, 17 January 2027 at 11:00 AM IST** (`Asia/Kolkata`) formatted with `Intl.DateTimeFormat`, plus instant `.ics` calendar download (`nikah-farhath-nooruddin-2027.ics`).
 - **Multilingual Experience (`js/translations.js`)**: Switch between **English (`EN`)**, **Urdu (`اردو` — full RTL layout)**, and **Telugu (`తెలుగు`)**.
 - **Ambient Soundscape (`js/music.js`)**: Built-in serene Web Audio API harmonic soundscape with animated equalizer toggle (also supports placing your own `assets/audio/nasheed.mp3`).
@@ -73,7 +73,7 @@ islamic-wedding-invitation/
 
 ## How to Verify the WhatsApp Preview After Deployment
 
-1. Deploy the folder so both `https://wedding.iamkaif.com/` and `https://wedding.iamkaif.com/assets/images/wedding-share.png` are publicly reachable over HTTPS (`200 OK`).
-2. Paste `https://wedding.iamkaif.com/` into the **Meta Sharing Debugger** (`https://developers.facebook.com/tools/debug/`) and click **Scrape Again**.
-3. Send `https://wedding.iamkaif.com/` in a WhatsApp chat with yourself (do not test with `file://` or a localhost address).
+1. Deploy the folder so both `https://iamkaif.in/` and `https://iamkaif.in/assets/images/wedding-share.png` are publicly reachable over HTTPS (`200 OK`).
+2. Paste `https://iamkaif.in/` into the **Meta Sharing Debugger** (`https://developers.facebook.com/tools/debug/`) and click **Scrape Again**.
+3. Send `https://iamkaif.in/` in a WhatsApp chat with yourself (do not test with `file://` or a localhost address).
 4. *Caching note:* Social platforms cache previews. If an older preview appears after redeploying, re-scrape via Meta’s debugger or test with `?v=2`.

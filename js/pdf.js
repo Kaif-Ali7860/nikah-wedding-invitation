@@ -229,7 +229,7 @@ window.WeddingCard = (function () {
 
     ctx.fillStyle = '#70283F';
     ctx.font = '600 20px "Cinzel", Georgia, serif';
-    ctx.fillText('WEDDING.IAMKAIF.COM', cx, 1528);
+    ctx.fillText('IAMKAIF.IN', cx, 1528);
 
     // Download PNG
     const link = document.createElement('a');
