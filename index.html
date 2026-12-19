@@ -163,11 +163,15 @@
           <button type="button" class="lang-btn" data-lang-btn="te" aria-pressed="false" lang="te">తెలుగు</button>
         </div>
 
-        <!-- Ambient Music Toggle -->
-        <button type="button" id="music-toggle" class="icon-btn music-btn" aria-label="Toggle background ambient audio" aria-pressed="false" title="Toggle music">
-          <span class="equalizer" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </span>
+        <!-- Ambient Music Toggle (Play / Pause Icon) -->
+        <button type="button" id="music-toggle" class="icon-btn music-btn" aria-label="Play Music" aria-pressed="false" title="Play Music">
+          <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.5v13l10-6.5z"></path>
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <rect x="6.5" y="5.5" width="4" height="13" rx="1"></rect>
+            <rect x="13.5" y="5.5" width="4" height="13" rx="1"></rect>
+          </svg>
         </button>
 
         <!-- Download/Print Shortcut -->
@@ -718,12 +722,15 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Visible Floating Music Play / Pause Control (hidden until invitation opens) -->
-  <button type="button" id="music-floating-btn" class="music-floating-btn" aria-label="Play or pause background music" aria-pressed="false">
-    <span class="equalizer" aria-hidden="true">
-      <span></span><span></span><span></span>
-    </span>
-    <span class="music-floating-label" id="music-floating-label" data-i18n="musicPlay">Play Music</span>
+  <!-- Discreet Floating Play / Pause Icon Control (hidden until invitation opens) -->
+  <button type="button" id="music-floating-btn" class="music-floating-btn" aria-label="Play Music" aria-pressed="false" title="Play Music">
+    <svg class="icon-play" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+      <path d="M8 5.5v13l10-6.5z"></path>
+    </svg>
+    <svg class="icon-pause" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+      <rect x="6.5" y="5.5" width="4" height="13" rx="1"></rect>
+      <rect x="13.5" y="5.5" width="4" height="13" rx="1"></rect>
+    </svg>
   </button>
 
   <!-- Hidden canvas used by js/pdf.js to generate high-resolution PNG invitation keepsake -->

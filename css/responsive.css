@@ -240,8 +240,8 @@
   .music-floating-btn {
     right: 12px;
     bottom: 12px;
-    padding: 8px 13px;
-    font-size: 0.62rem;
+    width: 38px;
+    height: 38px;
   }
 
   .gf-sep {

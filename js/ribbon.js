@@ -62,14 +62,14 @@ window.WeddingRibbon = (function () {
   function openInvitation() {
     if (isUnlocked || !curtainEl) return;
     isUnlocked = true;
-    setProgress(1);
-    spawnGoldBurst();
 
-    // Gently fade in ambient soundscape upon user gesture
+    // Start music synchronously inside this user gesture handler — BEFORE any animation delay
     if (window.WeddingMusic && window.WeddingMusic.autoStartOnUnlock) {
       window.WeddingMusic.autoStartOnUnlock();
     }
 
+    setProgress(1);
+    spawnGoldBurst();
     curtainEl.classList.add('is-opening');
 
     // Reveal header & unlock page scrolling smoothly mid-swing
